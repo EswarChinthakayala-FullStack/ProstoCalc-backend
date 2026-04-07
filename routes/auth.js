@@ -35,8 +35,7 @@ router.post('/login_patient', async (req, res) => {
             status: '2fa_required', 
             message: 'OTP sent. Please verify to continue.',
             email: normalizedEmail,
-            role: 'patient',
-            otp: otp // Added for development
+            role: 'patient'
         });
     } catch (err) {
         res.json({ status: 'error', message: err.message });
@@ -71,8 +70,7 @@ router.post('/login_dentist', async (req, res) => {
             status: '2fa_required', 
             message: 'Verification code sent.',
             email: normalizedEmail,
-            role: 'dentist',
-            otp: otp // Added for development
+            role: 'dentist'
         });
     } catch (err) {
         res.json({ status: 'error', message: err.message });
@@ -115,8 +113,7 @@ router.post('/signup_patient', async (req, res) => {
             message: 'A verification code has been generated.',
             email: normalizedEmail,
             role: 'patient',
-            patient_id: patientId,
-            otp: otp // Added for development
+            patient_id: patientId
         });
     } catch (err) {
         res.json({ status: 'error', message: `Database error: ${err.message}` });
@@ -158,8 +155,7 @@ router.post('/signup_dentist', async (req, res) => {
             message: 'Clinical identity verification initiated.',
             email: normalizedEmail,
             role: 'dentist',
-            dentist_id: dentistId,
-            otp: otp // Added for development
+            dentist_id: dentistId
         });
     } catch (err) {
         res.json({ status: 'error', message: `Database error: ${err.message}` });
@@ -242,8 +238,7 @@ router.post('/forgot_password', async (req, res) => {
         // Return success immediately to prevent UI hang on restricted networks (like college) 
         res.json({ 
             status: 'success', 
-            message: 'OTP generated. Check system logs if email delivery is blocked by your network.',
-            otp: otp // Including OTP in response for development convenience
+            message: 'OTP generated. Check system logs if email delivery is blocked by your network.'
         });
     } catch (err) {
         res.json({ status: 'error', message: err.message });
